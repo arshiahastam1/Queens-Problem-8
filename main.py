@@ -1,0 +1,66 @@
+N = 8
+
+board = [[0 for _ in range(N)] for _ in range(N)]
+
+
+def is_safe(row, col):
+    # بررسی ستون
+    for i in range(row):
+        if board[i][col] == 1:
+            return False
+
+    # بررسی قطر سمت چپ
+    i = row - 1
+    j = col - 1
+
+    while i >= 0 and j >= 0:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j -= 1
+
+    # بررسی قطر سمت راست
+    i = row - 1
+    j = col + 1
+
+    while i >= 0 and j < N:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j += 1
+
+    return True
+
+
+def solve(row):
+    if row == N:
+        return True
+
+    for col in range(N):
+        if is_safe(row, col):
+            board[row][col] = 1
+
+            if solve(row + 1):
+                return True
+
+            board[row][col] = 0
+
+    return False
+
+
+def print_board():
+    for row in board:
+        for cell in row:
+            if cell == 1:
+                print(" Q ", end="")
+            else:
+                print(" . ", end="")
+        print()
+
+
+if solve(0):
+    print("Solution found:")
+    print_board()
+else:
+    print("No solution found!")
+
